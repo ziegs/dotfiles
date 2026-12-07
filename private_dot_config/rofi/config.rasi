@@ -1,0 +1,16 @@
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    icon-theme: "Papirus";
+    display-drun: "Apps";
+    display-run: "Run";
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    case-sensitive: false;
+    terminal: "alacritty";
+    kb-cancel: "Escape,Super+space,Control+g,Control+bracketleft";
+}
+
+@theme "~/.config/rofi/theme.rasi"

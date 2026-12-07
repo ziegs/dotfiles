@@ -1,0 +1,17 @@
+# Unified theme & wlsunset solar schedule configuration.
+# Update latitude/longitude to your approximate location (East/North positive, West/South negative).
+# Default: New York (EST/EDT)
+latitude = 40.71
+longitude = -74.01
+
+# Themes used when mode = "auto" (switches at solar sunrise & sunset)
+day_theme = "rose-pine-dawn"
+night_theme = "rose-pine-moon"
+
+# wlsunset color temperatures (Kelvin)
+temp_day = 6500
+temp_night = 4000
+
+# Mode: "auto" (follows sunrise/sunset) or pin manually to:
+# "rose-pine-dawn", "rose-pine-moon", "rose-pine"
+mode = "auto"

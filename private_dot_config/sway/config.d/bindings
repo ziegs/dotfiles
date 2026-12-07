@@ -1,63 +1,125 @@
-### Include the vars file
-include ~/.config/sway/config.d/vars
+### Key bindings (Omarchy grammar + Vim hjkl navigation)
+# Annotations (`# @desc Category | Description` and `# @group`) feed the live
+# Super+/ keybinding cheatsheet (~/.config/sway/scripts/keybindings.py).
 
-### Key bindings
+floating_modifier $mod normal
+
 #
-# Basics:
+# Menus & Launchers
 #
-    # Start a terminal
+    # @desc Menus | App launcher (Rofi)
+    bindsym $mod+space exec $menu
+
+    # @desc Menus | Omarchy control menu
+    bindsym $mod+Mod1+space exec $scripts/omarchy-menu.sh
+
+    # @desc Menus | System / power menu
+    bindsym $mod+Escape exec $scripts/omarchy-menu.sh system
+
+    # @desc Menus | Live keybinding cheatsheet
+    bindsym $mod+slash exec python3 $scripts/keybindings.py
+
+    # @desc Menus | Toggle Waybar visibility
+    bindsym $mod+Shift+space exec pkill -SIGUSR1 waybar
+
+#
+# Applications (Super + Shift + key)
+#
+    # @desc Apps | Terminal (Alacritty)
     bindsym $mod+Return exec $term
 
-    # Kill focused window
-    bindsym $mod+Shift+q kill
+    # @desc Apps | Browser (Chrome)
+    bindsym $mod+Shift+b exec $browser
 
-    # Start your launcher
-    bindsym $mod+d exec $menu
+    # @desc Apps | Browser (Incognito)
+    bindsym $mod+Shift+Mod1+b exec $browser --incognito
 
-    # Drag floating windows by holding down $mod and left mouse button.
-    # Resize them with right mouse button + $mod.
-    # Despite the name, also works for non-floating windows.
-    # Change normal to inverse to use left mouse button for resizing and right
-    # mouse button for dragging.
-    floating_modifier $mod normal
+    # @desc Apps | File manager (Nautilus)
+    bindsym $mod+Shift+f exec $files
 
-    # Reload the configuration file
-    bindsym $mod+Shift+c reload
+    # @desc Apps | Activity monitor (btop)
+    bindsym $mod+Shift+t exec $scripts/launch-tui.sh --class btop --title btop btop
 
-    # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    # @desc Apps | Notes (Obsidian)
+    bindsym $mod+Shift+n exec obsidian
 
+    # @desc Apps | Chrome extension floater
+    bindsym $mod+p exec google-chrome --app="chrome-extension://cobmkfhbkebjjcpgnfkjhinlflfhelae/floater_page.html?theme=dark"
 
-    bindsym $mod+f12 exec ~/.config/sway/lock.sh
-    bindsym $mod+XF86Favorites exec ~/.config/sway/lock.sh
 #
-# Moving around:
+# Window Controls
 #
-    # Move your focus around
+    # @desc Windows | Close window
+    bindsym $mod+w kill
+
+    # @desc Windows | Toggle floating
+    bindsym $mod+t floating toggle
+
+    # @desc Windows | Switch focus between tiled and floating
+    bindsym $mod+Mod1+t focus mode_toggle
+
+    # @desc Windows | Pop window (float + sticky + center)
+    bindsym $mod+o exec $scripts/pop-window.sh
+
+    # @desc Windows | Toggle fullscreen
+    bindsym $mod+f fullscreen toggle
+
+    # @desc Windows | Toggle tabbed group
+    bindsym $mod+g layout toggle tabbed split
+
+    # @desc Windows | Cycle window inside tabbed/stacked group
+    bindsym $mod+Mod1+Tab focus next
+
+    # @desc Windows | Toggle split orientation (H/V)
+    bindsym $mod+e layout toggle split
+
+    # @desc Windows | Split horizontally (override autotiling)
+    bindsym $mod+b splith
+
+    # @desc Windows | Split vertically (override autotiling)
+    bindsym $mod+v splitv
+
+    # @desc Windows | Focus parent container
+    bindsym $mod+a focus parent
+
+    # @desc Windows | Show / hide scratchpad
+    bindsym $mod+s scratchpad show
+
+    # @desc Windows | Move window to scratchpad
+    bindsym $mod+Mod1+s move scratchpad
+
+#
+# Navigation (Vim hjkl + Arrow keys)
+#
+    # @group Navigation | Super + h/j/k/l or Arrows | Focus window
+    # @hide-start
     bindsym $mod+$left focus left
     bindsym $mod+$down focus down
     bindsym $mod+$up focus up
     bindsym $mod+$right focus right
-    # Or use $mod+[up|down|left|right]
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
     bindsym $mod+Right focus right
+    # @hide-end
 
-    # Move the focused window with the same, but add Shift
+    # @group Navigation | Super + Shift + h/j/k/l or Arrows | Move / swap window
+    # @hide-start
     bindsym $mod+Shift+$left move left
     bindsym $mod+Shift+$down move down
     bindsym $mod+Shift+$up move up
     bindsym $mod+Shift+$right move right
-    # Ditto, with arrow keys
     bindsym $mod+Shift+Left move left
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
     bindsym $mod+Shift+Right move right
+    # @hide-end
+
 #
-# Workspaces:
+# Workspaces
 #
-    # Switch to workspace
+    # @group Workspaces | Super + 1..0 | Switch to workspace 1-10
+    # @hide-start
     bindsym $mod+1 workspace number 1
     bindsym $mod+2 workspace number 2
     bindsym $mod+3 workspace number 3
@@ -68,7 +130,10 @@ include ~/.config/sway/config.d/vars
     bindsym $mod+8 workspace number 8
     bindsym $mod+9 workspace number 9
     bindsym $mod+0 workspace number 10
-    # Move focused container to workspace
+    # @hide-end
+
+    # @group Workspaces | Super + Shift + 1..0 | Move window to workspace 1-10
+    # @hide-start
     bindsym $mod+Shift+1 move container to workspace number 1
     bindsym $mod+Shift+2 move container to workspace number 2
     bindsym $mod+Shift+3 move container to workspace number 3
@@ -79,95 +144,146 @@ include ~/.config/sway/config.d/vars
     bindsym $mod+Shift+8 move container to workspace number 8
     bindsym $mod+Shift+9 move container to workspace number 9
     bindsym $mod+Shift+0 move container to workspace number 10
+    # @hide-end
 
+    # @desc Workspaces | Toggle previous workspace
     bindsym $mod+BackSpace workspace back_and_forth
-#
-# Layout stuff:
-#
-    # You can "split" the current object of your focus with
-    # $mod+b or $mod+v, for horizontal and vertical splits
-    # respectively.
-    bindsym $mod+b splith
-    bindsym $mod+v splitv
 
-    # Switch the current container between different layout styles
-    bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
-    bindsym $mod+e layout toggle split
+    # @desc Workspaces | Next workspace
+    bindsym $mod+Tab workspace next
 
-    # Make the current focus fullscreen
-    bindsym $mod+f fullscreen
-
-    # Toggle the current focus between tiling and floating mode
-    bindsym $mod+Shift+space floating toggle
-
-    # Swap focus between the tiling area and the floating area
-    bindsym $mod+space focus mode_toggle
-
-    # Move focus to the parent container
-    bindsym $mod+a focus parent
-
-    bindsym $mod+g sticky toggle
+    # @desc Workspaces | Previous workspace
+    bindsym $mod+Shift+Tab workspace prev
 
 #
-# Scratchpad:
+# Resizing (Omarchy instant resize + fallback resize mode)
 #
-    # Sway has a "scratchpad", which is a bag of holding for windows.
-    # You can send windows there and get them back later.
+    # @desc Resize | Shrink window width
+    bindsym $mod+minus resize shrink width 40px
 
-    # Move the currently focused window to the scratchpad
-    bindsym $mod+Shift+minus move scratchpad
+    # @desc Resize | Grow window width
+    bindsym $mod+equal resize grow width 40px
 
-    # Show the next scratchpad window or hide the focused scratchpad window.
-    # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym $mod+minus scratchpad show
-#
-# Resizing containers:
-#
-mode "resize" {
-    # left will shrink the containers width
-    # right will grow the containers width
-    # up will shrink the containers height
-    # down will grow the containers height
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
+    # @desc Resize | Shrink window height
+    bindsym $mod+Shift+minus resize shrink height 40px
 
-    # Ditto, with arrow keys
-    bindsym Left resize shrink width 10px
-    bindsym Down resize grow height 10px
-    bindsym Up resize shrink height 10px
-    bindsym Right resize grow width 10px
+    # @desc Resize | Grow window height
+    bindsym $mod+Shift+equal resize grow height 40px
 
-    # Return to default mode
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
-}
-bindsym $mod+r mode "resize"
-#
-# Utilities:
-#
-    # Special keys to adjust volume via WirePlumber
-    bindsym --locked XF86AudioMute exec wpctl set-mute \@DEFAULT_SINK@ toggle
-    bindsym --locked XF86AudioLowerVolume exec wpctl set-volume \@DEFAULT_SINK@ 5%-
-    bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume \@DEFAULT_SINK@ 5%+
-    bindsym --locked XF86AudioMicMute exec wpctl set-mute \@DEFAULT_SOURCE@ toggle
-    # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-    # Special keys to change media playback
-    bindsym --locked XF86AudioPlay exec playerctl play-pause
-    bindsym --locked XF86AudioPause exec playerctl play-pause
-    bindsym --locked XF86AudioNext exec playerctl next
-    bindsym --locked XF86AudioPrev exec playerctl previous
-    bindsym --locked XF86AudioStop exec playerctl stop
-    # Special key to take a screenshot with grim
-    bindsym Print exec grimshot copy area
-    bindsym $mod+m exec $clipmanager
+    mode "resize" {
+        bindsym $left resize shrink width 20px
+        bindsym $down resize grow height 20px
+        bindsym $up resize shrink height 20px
+        bindsym $right resize grow width 20px
+
+        bindsym Left resize shrink width 20px
+        bindsym Down resize grow height 20px
+        bindsym Up resize shrink height 20px
+        bindsym Right resize grow width 20px
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+    }
+    # @desc Resize | Interactive resize mode
+    bindsym $mod+r mode "resize"
 
 #
-# Gestures:
+# Utilities & System Panels (Super + Ctrl + key)
+#
+    # @desc Utilities | Clipboard history (text + images)
+    bindsym $mod+Control+v exec $clipmanager
+
+    # @desc Utilities | Audio mixer (wiremix)
+    bindsym $mod+Control+a exec $scripts/launch-tui.sh --class Wiremix --title Audio wiremix
+
+    # @desc Utilities | Network manager (nmtui)
+    bindsym $mod+Control+n exec $scripts/launch-tui.sh --class Nmtui --title Network nmtui
+
+    # @desc Utilities | Style / Theme menu (Rosé Pine Auto/Dawn/Moon)
+    bindsym $mod+Control+t exec $scripts/omarchy-menu.sh style
+
+    # @desc Utilities | Toggle Night Light (wlsunset)
+    bindsym $mod+Mod1+n exec $scripts/nightlight.sh toggle
+
+    # @desc Utilities | Bluetooth manager
+    bindsym $mod+Control+b exec blueman-manager
+
+    # @desc Utilities | Toggles menu (Waybar, Night Light, DND, Autotile, Idle)
+    bindsym $mod+Control+o exec $scripts/omarchy-menu.sh toggle
+
+    # @desc Utilities | Capture menu
+    bindsym $mod+Control+c exec $scripts/omarchy-menu.sh capture
+
+    # @desc System | Lock screen
+    bindsym $mod+Control+l exec $lock
+    # @hide-start
+    bindsym $mod+f12 exec $lock
+    bindsym $mod+XF86Favorites exec $lock
+    # @hide-end
+
+    # @desc System | Reload Sway configuration
+    bindsym $mod+Shift+c reload
+
+#
+# Notifications (Omarchy makoctl grammar)
+#
+    # @desc Notifications | Dismiss latest notification
+    bindsym $mod+comma exec makoctl dismiss
+
+    # @desc Notifications | Dismiss all notifications
+    bindsym $mod+Shift+comma exec makoctl dismiss -a
+
+    # @desc Notifications | Invoke latest notification action
+    bindsym $mod+Mod1+comma exec makoctl invoke
+
+    # @desc Notifications | Restore last dismissed notification
+    bindsym $mod+Shift+Mod1+comma exec makoctl restore
+
+    # @desc Notifications | Toggle Do Not Disturb
+    bindsym $mod+Control+comma exec sh -c 'makoctl mode -t do-not-disturb && pkill -RTMIN+9 waybar'
+
+#
+# Capture (existing tools mapped to Omarchy shortcuts)
+#
+    # @desc Capture | Screenshot region to clipboard
+    bindsym Print exec grimshot --notify copy area
+
+    # @desc Capture | Screenshot region & annotate (Swappy)
+    bindsym $mod+Shift+Print exec sh -c 'geom=$(slurp) && grim -g "$geom" - | swappy -f -'
+
+    # @desc Capture | Screenshot active window to clipboard
+    bindsym Shift+Print exec grimshot --notify copy active
+
+    # @desc Capture | Screenshot monitor to clipboard
+    bindsym Control+Print exec grimshot --notify copy output
+
+    # @desc Capture | Color picker (hyprpicker)
+    bindsym $mod+Print exec sh -c 'c=$(hyprpicker -a) && [ -n "$c" ] && notify-send "Color Picked" "$c copied to clipboard"'
+
+    # @desc Capture | Toggle screen recording (wf-recorder)
+    bindsym Mod1+Print exec $scripts/screenrecord.sh
+
+#
+# Media & Hardware Keys (with native SwayOSD popups)
+#
+    # @group Media | Volume / Brightness / Playback keys | Hardware media controls (SwayOSD)
+    # @hide-start
+    bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+    bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower
+    bindsym --locked XF86AudioRaiseVolume exec swayosd-client --output-volume raise
+    bindsym --locked XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+    bindsym --locked XF86MonBrightnessDown exec swayosd-client --brightness lower
+    bindsym --locked XF86MonBrightnessUp exec swayosd-client --brightness raise
+    bindsym --locked XF86AudioPlay exec $scripts/media.sh play-pause
+    bindsym --locked XF86AudioPause exec $scripts/media.sh play-pause
+    bindsym --locked XF86AudioNext exec $scripts/media.sh next
+    bindsym --locked XF86AudioPrev exec $scripts/media.sh previous
+    bindsym --locked XF86AudioStop exec $scripts/media.sh stop
+    bindsym --locked --release Caps_Lock exec swayosd-client --caps-lock
+    # @hide-end
+
+#
+# Touchpad Gestures
 #
     bindgesture swipe:3:right workspace next
     bindgesture swipe:3:left workspace prev

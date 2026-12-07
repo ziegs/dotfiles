@@ -1,18 +1,61 @@
-### Window rules and associated stuff
+### Window rules & workspace assignments
 
 workspace_auto_back_and_forth yes
 
-for_window [title="^Picture in picture$"] floating enable, sticky enable
+# Prevent idle lock & display sleep while any app is fullscreen (videos, presentations, Meet)
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
 
+# Generic dialogs & pop-ups
+for_window [title="^Picture in picture$"] floating enable, sticky enable
+for_window [window_role="app"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="dialog"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_type="menu"] floating enable
+for_window [app_id="floating"] floating enable
+for_window [app_id="floating_update"] floating enable, resize set width 1000px height 600px
+for_window [class="(?i)pinentry"] floating enable
+for_window [title="Administrator privileges required"] floating enable
+
+# Omarchy-style centered floating TUI & system utility popups
+for_window [app_id="floating-tui"] floating enable, resize set width 900px height 620px, move position center
+for_window [app_id="Wiremix"] floating enable, resize set width 820px height 540px, move position center
+for_window [app_id="Nmtui"] floating enable, resize set width 820px height 560px, move position center
+for_window [app_id="btop"] floating enable, resize set width 1150px height 720px, move position center
+for_window [app_id="blueman-manager"] floating enable, resize set width 760px height 520px, move position center
+for_window [app_id="nm-connection-editor"] floating enable, resize set width 760px height 520px, move position center
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set width 860px height 560px, move position center
+for_window [app_id="swappy"] floating enable, move position center
+
+# Chrome PWAs -> dedicated workspaces
 set $gmail_appid "chrome-fmgjjmmmlfnkbppncabfkddbjimcfncm-Default"
 set $calendar_appid "chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default"
 set $chat_appid "chrome-mdpkiolbdkhdjpekfbkbmhigcaggjagi-Default"
 set $whatsapp_appid "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default"
-# Gmail
 assign [app_id=$gmail_appid] 1
-# Google Calendar
 assign [app_id=$calendar_appid] 2
-# Google Chat
 assign [app_id=$chat_appid] 3
-# WhatsApp Web
 assign [app_id=$whatsapp_appid] 10
+
+# Google Meet PIP popup (floating & sticky without stealing focus)
+for_window [title="^Meet - .{3}-.{4}-.{3}$" app_id="google-chrome"] {
+    floating enable
+    resize set width 20ppt height 20ppt
+    move position 80ppt 80ppt
+    sticky enable
+}
+no_focus [title="^Meet - .{3}-.{4}-.{3}$" floating]
+
+for_window [title="^Google Meet$" app_id="google-chrome"] {
+    floating enable
+    resize set width 20ppt height 20ppt
+    move position 80ppt 80ppt
+    sticky enable
+}
+no_focus [title="^Google Meet$" floating]
+
+# Chrome extension floater
+for_window [app_id="chrome-cobmkfhbkebjjcpgnfkjhinlflfhelae__floater_page.html-Default"] floating enable, resize set 900 1200

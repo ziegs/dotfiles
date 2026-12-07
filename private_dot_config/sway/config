@@ -1,5 +1,6 @@
-# Source all the configs!
-
+# System defaults (background, systemd/dbus activation environment)
 include /etc/sway/config.d/*
-include ~/.config/sway/config.d/*
 
+# Load variables first so all config.d files can reference them without redundant includes
+include ~/.config/sway/config.d/vars
+include ~/.config/sway/config.d/*

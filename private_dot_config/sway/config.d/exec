@@ -1,31 +1,45 @@
-### Include the vars file
-include ~/.config/sway/config.d/vars
+### Startup & reload daemons
 
-# Start ssh-agent
-#exec "ssh-agent -a $SSH_AUTH_SOCK"
+# Notifications (single instance; survives Sway reload without dropping active popups)
+exec_always sh -c 'pgrep -x mako >/dev/null || exec mako'
 
-#exec mako
-exec swaync
-exec sworkstyle
+# Display profile manager (restarted cleanly on reload; also triggers Waybar re-attach)
+exec_always $scripts/launch-kanshi.sh
 
-# Start goobuntu indicator
-exec_always /usr/share/goobuntu-indicator/goobuntu_indicator.py
+# Status bar (waits for Kanshi/outputs to settle, coalesces rapid triggers, logs to /tmp/waybar-$UID.log)
+exec_always $scripts/launch-waybar.sh
 
-# Start bluetooth and network manager applets
-exec_always blueman-applet
-exec_always nm-applet --indicator
+# On-screen display for volume, brightness, media, and toggles (SwayOSD)
+exec_always $scripts/launch-swayosd.sh
 
-# Display output management; `pkill -HUP kanshi` reloads Kanshi config
-exec_always kanshi
+# Hyprland-style dwindle autotiling (restarted cleanly on reload)
+exec_always $scripts/launch-autotiling.sh
 
-# Daemon for playerctl consistent ordering
+# Solar Night Light (wlsunset) & automatic Rosé Pine Dawn <-> Moon theme daemon
+exec_always $scripts/nightlight.sh auto 1
+exec_always $scripts/launch-theme-daemon.sh
+
+# Apply configured gaps to already-open workspaces on reload (still respects smart_gaps on)
+exec_always swaymsg "gaps inner all set 8; gaps outer all set 2"
+
+# Workspace icon auto-renaming (deduplicated; restarted on reload so new icon rules apply)
+exec_always $scripts/launch-sworkstyle.sh
+
+# Audio effects service (Sway does not process ~/.config/autostart/*.desktop)
+exec easyeffects --hide-window --service-mode
+
+# System tray indicators (run once on login; Waybar handles network/bluetooth natively)
+exec /usr/share/goobuntu-indicator/goobuntu_indicator.py
+
+# Media player priority daemon
 exec playerctld daemon
 
-# Clipman
-exec wl-paste -t text --watch clipman store -P --histpath="/tmp/clipman.json"
+# Clipboard history watchers (cliphist: tracks both text and images)
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
 
-# Idle configuration
+# Idle lock & display power management
 exec swayidle -w \
-        timeout 300 '$lock' \
-        timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-        before-sleep '$lock'
+    timeout 300 '$lock' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep '$lock'

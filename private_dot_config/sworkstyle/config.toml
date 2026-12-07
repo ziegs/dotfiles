@@ -1,0 +1,47 @@
+fallback = "󰣆"
+
+[matching]
+# Chrome PWAs
+'chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default' = ''
+'chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default' = ''
+'chrome-mdpkiolbdkhdjpekfbkbmhigcaggjagi-Default' = ''
+'chrome-fmgjjmmmlfnkbppncabfkddbjimcfncm-Default' = ''
+
+# Terminals
+'Alacritty' = ''
+'com.mitchellh.ghostty' = ''
+'foot' = ''
+'org.gnome.Ptyxis' = ''
+'floating-tui' = ''
+
+# Browsers
+'google-chrome' = ''
+'google-chrome-unstable' = ''
+'firefox' = ''
+
+# Editors & Notes
+'obsidian' = '󰠮'
+'Antigravity' = '󰨞'
+'antigravity' = '󰨞'
+'code' = '󰨞'
+
+# Files
+'org.gnome.Nautilus' = '󰉋'
+'thunar' = '󰉋'
+
+# System & Utilities
+'btop' = '󰍛'
+'Wiremix' = '󰕾'
+'org.pulseaudio.pavucontrol' = '󰕾'
+'com.github.wwmm.easyeffects' = '󰕾'
+'Nmtui' = '󰖩'
+'blueman-manager' = ''
+'qalculate-gtk' = '󰃬'
+
+# Media & Graphics
+'spotify' = ''
+'mpv' = '󰕼'
+'vlc' = '󰕼'
+'swappy' = '󰏫'
+'org.gnome.Loupe' = '󰋩'
+'cura' = '󰆧'

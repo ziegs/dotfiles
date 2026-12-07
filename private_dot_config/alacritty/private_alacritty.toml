@@ -1,0 +1,32 @@
+[general]
+live_config_reload = true
+import = [
+  "~/.config/alacritty/theme.toml"
+]
+
+[window]
+padding = { x = 8, y = 8 }
+
+[font]
+size = 12
+
+[font.bold]
+family = "PragmataPro Mono Liga"
+style = "Bold"
+
+[font.bold_italic]
+family = "PragmataPro Mono Liga"
+style = "Bold Italic"
+
+[font.italic]
+family = "PragmataPro Mono Liga"
+style = "Italic"
+
+[font.normal]
+family = "PragmataPro Mono Liga"
+style = "Regular"
+
+[keyboard]
+bindings = [
+  { key = "N", mods = "Control|Shift", action = "CreateNewWindow" }
+]

@@ -1,0 +1,86 @@
+/* Omarchy-inspired Rosé Pine theme for Rofi 2.0 (Wayland) — colors auto-switched via colors.rasi */
+
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "PragmataPro Mono Liga 12";
+}
+
+window {
+    width:            560px;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    8px;
+    padding:          14px;
+}
+
+mainbox {
+    spacing:  10px;
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    6px;
+    padding:          10px 12px;
+    spacing:          10px;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @accent-text;
+    font:       "PragmataPro Mono Liga Bold 12";
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-muted;
+    text-color:        @fg;
+}
+
+message {
+    background-color: transparent;
+    padding:          0px 4px;
+}
+
+textbox {
+    text-color: @fg-muted;
+    font:       "PragmataPro Mono Liga 10";
+}
+
+listview {
+    lines:        10;
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    false;
+    spacing:      3px;
+}
+
+element {
+    border-radius: 6px;
+    padding:       8px 10px;
+    spacing:       10px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @bg-alt;
+    text-color:       @accent-text;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}
