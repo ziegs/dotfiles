@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Omarchy-style nested control & system menu for Sway + Rofi 2.0 (Wayland).
-# Usage: omarchy-menu.sh [main|style|system|power|toggle|capture|config]
+# Usage: omarchy-menu.sh [main|style|system|power|toggle|capture|displays|config]
 
 set -u
 
@@ -267,6 +267,7 @@ show_main_menu() {
         "󰕾  Audio" \
         "󰖩  Network" \
         "󰂯  Bluetooth" \
+        "󰍹  Displays" \
         "󰒓  Config" \
         "󰐥  System")" || return 0
 
@@ -280,6 +281,7 @@ show_main_menu() {
         *Audio)       exec "${SCRIPTS}/launch-tui.sh" --class Wiremix --title Audio wiremix ;;
         *Network)     exec "${SCRIPTS}/launch-tui.sh" --class Nmtui --title Network nmtui ;;
         *Bluetooth)   exec blueman-manager ;;
+        *Displays)    exec python3 "${SCRIPTS}/displays.py" ;;
         *Config)      show_config_menu ;;
         *System)      show_system_menu ;;
     esac
@@ -291,9 +293,10 @@ case "${1:-main}" in
     system|power) show_system_menu ;;
     toggle)       show_toggle_menu ;;
     capture)      show_capture_menu ;;
+    displays)     exec python3 "${SCRIPTS}/displays.py" ;;
     config)       show_config_menu ;;
     *)
-        echo "Usage: $0 [main|style|system|power|toggle|capture|config]" >&2
+        echo "Usage: $0 [main|style|system|power|toggle|capture|displays|config]" >&2
         exit 1
         ;;
 esac

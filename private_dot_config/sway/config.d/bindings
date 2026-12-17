@@ -208,6 +208,11 @@ floating_modifier $mod normal
     # @desc Utilities | Bluetooth manager
     bindsym $mod+Control+b exec blueman-manager
 
+    # @desc Utilities | Display manager (layouts, scale, profiles)
+    bindsym $mod+Control+d exec python3 $scripts/displays.py
+    # @hide-next
+    bindsym XF86Display exec python3 $scripts/displays.py
+
     # @desc Utilities | Toggles menu (Waybar, Night Light, DND, Autotile, Idle)
     bindsym $mod+Control+o exec $scripts/omarchy-menu.sh toggle
 

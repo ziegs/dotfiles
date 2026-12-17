@@ -29,6 +29,8 @@ for_window [app_id="blueman-manager"] floating enable, resize set width 760px he
 for_window [app_id="nm-connection-editor"] floating enable, resize set width 760px height 520px, move position center
 for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set width 860px height 560px, move position center
 for_window [app_id="swappy"] floating enable, move position center
+for_window [app_id="^(wdisplays|network\.cycles\.wdisplays)$"] floating enable, resize set width 960px height 640px, move position center
+for_window [app_id="nwg-displays"] floating enable, resize set width 960px height 640px, move position center
 
 # Chrome PWAs -> dedicated workspaces
 set $gmail_appid "chrome-fmgjjmmmlfnkbppncabfkddbjimcfncm-Default"
