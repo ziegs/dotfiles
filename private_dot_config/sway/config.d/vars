@@ -16,6 +16,6 @@ set $files nautilus
 
 # Helper scripts & menus
 set $scripts ~/.config/sway/scripts
-set $menu rofi -show drun -show-icons
+set $menu env PATH="$HOME/.local/bin:$HOME/bin:$HOME/.cargo/bin:$PATH" rofi -show drun -show-icons
 set $clipmanager ~/.config/sway/scripts/clipboard.sh
 set $lock ~/.config/sway/lock.sh

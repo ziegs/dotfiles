@@ -1,10 +1,18 @@
 fallback = "󰣆"
 
 [matching]
+# BEGIN CUSTOM ICONS (managed by ~/.config/sworkstyle/build-icons.py)
+'chrome-kiolopdaeibkbkfmhlmbankmddnbacmo-Default' = ''  # dos (U+F600)
+'chrome-ghakaadlifcjagbjdhafgpdiagdcidda-Default' = ''  # jetski (U+F601)
+'antigravity' = ''  # antigravity (U+F602)
+'Antigravity' = ''  # antigravity (U+F602)
+# END CUSTOM ICONS
 # Chrome PWAs
 'chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default' = ''
 'chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default' = ''
+'chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Profile_1' = ''
 'chrome-mdpkiolbdkhdjpekfbkbmhigcaggjagi-Default' = ''
+'chrome-pommaclcbfghclhalboakcipcmmndhcj-Default' = ''
 'chrome-fmgjjmmmlfnkbppncabfkddbjimcfncm-Default' = ''
 
 # Terminals
@@ -21,8 +29,6 @@ fallback = "󰣆"
 
 # Editors & Notes
 'obsidian' = '󰠮'
-'Antigravity' = '󰨞'
-'antigravity' = '󰨞'
 'code' = '󰨞'
 
 # Files
@@ -39,6 +45,7 @@ fallback = "󰣆"
 'qalculate-gtk' = '󰃬'
 
 # Media & Graphics
+'sone' = ''
 'spotify' = ''
 'mpv' = '󰕼'
 'vlc' = '󰕼'

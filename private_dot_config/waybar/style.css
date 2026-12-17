@@ -1,19 +1,18 @@
 @import "theme.css";
 
 * {
-  background-color: @background;
-  color: @foreground;
-
+  background-color: transparent;
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: "PragmataPro Mono Liga", "Iosevka Nerd Font", monospace;
-  font-size: 13px;
 }
 
 window#waybar {
   background-color: @background;
+  color: @foreground;
   border-bottom: 1px solid @border_subtle;
+  font-family: "PragmataPro Mono Liga", "Iosevka Nerd Font Propo", monospace;
+  font-size: 14px;
 }
 
 .modules-left {
@@ -26,13 +25,21 @@ window#waybar {
 
 #workspaces button {
   all: initial;
-  font-family: "PragmataPro Mono Liga", "Iosevka Nerd Font", monospace;
-  font-size: 13px;
+  font-family: "Iosevka Nerd Font Propo", "SworkstyleIcons", "PragmataPro Mono Liga", monospace;
+  font-size: 16px;
   color: @subtle;
-  padding: 0 7px;
+  background-color: transparent;
+  padding: 0 9px;
   margin: 0 1px;
-  min-width: 16px;
+  min-width: 20px;
   border-bottom: 2px solid transparent;
+}
+
+#workspaces button label {
+  background-color: transparent;
+  color: inherit;
+  font-family: "Iosevka Nerd Font Propo", "SworkstyleIcons", "PragmataPro Mono Liga", monospace;
+  font-size: 16px;
 }
 
 #workspaces button:hover {
@@ -41,6 +48,7 @@ window#waybar {
 }
 
 #workspaces button.focused {
+  background-color: @overlay;
   color: @accent;
   font-weight: bold;
   border-bottom: 2px solid @accent;
@@ -57,8 +65,9 @@ window#waybar {
 }
 
 #custom-omarchy {
+  font-family: "Iosevka Nerd Font Propo", monospace;
   color: @accent;
-  font-size: 15px;
+  font-size: 17px;
   padding: 0 6px 0 2px;
   margin-right: 4px;
 }
@@ -69,8 +78,12 @@ window#waybar {
 #network,
 #bluetooth,
 #pulseaudio,
-#custom-screenrecording-indicator {
-  min-width: 12px;
+#custom-screenrecording-indicator,
+#custom-dnd,
+#custom-idle-inhibit {
+  font-family: "Iosevka Nerd Font Propo", "PragmataPro Mono Liga", monospace;
+  font-size: 16px;
+  min-width: 14px;
   margin: 0 7px;
 }
 
@@ -87,6 +100,8 @@ window#waybar {
 }
 
 #custom-expand-icon {
+  font-family: "Iosevka Nerd Font Propo", monospace;
+  font-size: 15px;
   color: @subtle;
   margin-right: 6px;
 }
@@ -99,12 +114,13 @@ tooltip {
 }
 
 tooltip label {
-  background-color: @surface;
+  background-color: transparent;
   color: @foreground;
 }
 
 #clock {
   font-weight: bold;
+  font-size: 14px;
   margin-left: 8px;
 }
 
@@ -115,9 +131,7 @@ tooltip label {
 #custom-screenrecording-indicator,
 #custom-dnd,
 #custom-idle-inhibit {
-  min-width: 12px;
   margin-left: 8px;
-  font-size: 13px;
 }
 
 #custom-screenrecording-indicator.active,

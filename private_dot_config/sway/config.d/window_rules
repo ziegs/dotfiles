@@ -2,6 +2,9 @@
 
 workspace_auto_back_and_forth yes
 
+# Jump to and focus windows activated by clicking notifications (default is `urgent`)
+focus_on_window_activation focus
+
 # Prevent idle lock & display sleep while any app is fullscreen (videos, presentations, Meet)
 for_window [app_id=".*"] inhibit_idle fullscreen
 for_window [class=".*"] inhibit_idle fullscreen
@@ -35,12 +38,16 @@ for_window [app_id="nwg-displays"] floating enable, resize set width 960px heigh
 # Chrome PWAs -> dedicated workspaces
 set $gmail_appid "chrome-fmgjjmmmlfnkbppncabfkddbjimcfncm-Default"
 set $calendar_appid "chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default"
-set $chat_appid "chrome-mdpkiolbdkhdjpekfbkbmhigcaggjagi-Default"
-set $whatsapp_appid "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default"
+set $chat_appid "chrome-pommaclcbfghclhalboakcipcmmndhcj-Default"
+set $chat_appid_legacy "chrome-mdpkiolbdkhdjpekfbkbmhigcaggjagi-Default"
+set $whatsapp_appid "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Profile_1"
+set $whatsapp_appid_default "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default"
 assign [app_id=$gmail_appid] 1
 assign [app_id=$calendar_appid] 2
 assign [app_id=$chat_appid] 3
+assign [app_id=$chat_appid_legacy] 3
 assign [app_id=$whatsapp_appid] 10
+assign [app_id=$whatsapp_appid_default] 10
 
 # Google Meet PIP popup (floating & sticky without stealing focus)
 for_window [title="^Meet - .{3}-.{4}-.{3}$" app_id="google-chrome"] {

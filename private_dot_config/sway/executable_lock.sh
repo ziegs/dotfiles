@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
-# Lock session cleanly with Hyprlock (falls back to swaylock if unavailable).
-# Safe to call from swayidle `before-sleep` and `Suspend` without blocking sleep.
+# Lock session cleanly with Hyprlock (falls back to Rosé Pine-themed swaylock if Hyprlock fails).
+# Safe to call from hypridle `before_sleep_cmd` and `Suspend` without blocking sleep.
 
 set -u
+
+LOG_FILE="/tmp/hyprlock-${UID}.log"
 
 playerctl -a pause 2>/dev/null || true
 
 if command -v hyprlock >/dev/null 2>&1; then
     pgrep -x hyprlock >/dev/null 2>&1 && exit 0
-    nohup hyprlock --immediate-render >/dev/null 2>&1 </dev/null &
+    nohup hyprlock --immediate-render >"$LOG_FILE" 2>&1 </dev/null &
     disown
-    # Give ext-session-lock-v1 a moment to engage before suspend proceeds.
+    # Give ext-session-lock-v1 a moment to engage and verify hyprlock stayed up.
     sleep 0.5
-else
-    swaylock --indicator-idle-visible \
-        --indicator-radius 100 \
-        --daemonize \
-        --indicator-thickness 7 \
-        --line-uses-ring
+    if pgrep -x hyprlock >/dev/null 2>&1; then
+        exit 0
+    fi
 fi
+
+# Fallback to swaylock (styled via ~/.config/swaylock/config)
+pgrep -x swaylock >/dev/null 2>&1 && exit 0
+exec swaylock --daemonize

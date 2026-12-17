@@ -113,7 +113,7 @@ show_toggle_menu() {
 
     night_state="$("${SCRIPTS}/nightlight.sh" status)"
 
-    if pgrep -x swayidle >/dev/null 2>&1; then
+    if pgrep -x hypridle >/dev/null 2>&1; then
         idle_state="ON"
     else
         idle_state="OFF"
@@ -154,16 +154,14 @@ show_toggle_menu() {
             fi
             ;;
         *"Idle Lock"*)
-            if pgrep -x swayidle >/dev/null 2>&1; then
-                pkill -x swayidle || true
+            if pgrep -x hypridle >/dev/null 2>&1; then
+                pkill -x hypridle || true
+                pkill -x swayidle 2>/dev/null || true
                 pkill -RTMIN+10 waybar 2>/dev/null || true
                 notify_osd "Idle Lock Paused" "caffeine-cup-full"
             else
-                nohup swayidle -w \
-                    timeout 300 "${HOME}/.config/sway/lock.sh" \
-                    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-                    before-sleep "${HOME}/.config/sway/lock.sh" \
-                    >/dev/null 2>&1 </dev/null &
+                pkill -x swayidle 2>/dev/null || true
+                nohup hypridle >"/tmp/hypridle-${UID}.log" 2>&1 </dev/null &
                 disown
                 sleep 0.1
                 pkill -RTMIN+10 waybar 2>/dev/null || true

@@ -1,0 +1,24 @@
+# Custom full-color app icons for sworkstyle + Waybar.
+#
+# How to add a new app icon later:
+#   1. Find its Sway app_id:  swaymsg -t get_tree | grep -i app_id
+#   2. Add an [icons.<name>] block below pointing to a PNG icon.
+#      (Set `rounded_badge = true` if the PNG has an opaque square background.)
+#   3. Run:  ~/.config/sworkstyle/build-icons.py
+#
+# The script rebuilds ~/.local/share/fonts/SworkstyleIcons.ttf, updates fc-cache,
+# syncs ~/.config/sworkstyle/config.toml, and refreshes Waybar & sworkstyle.
+
+[icons.dos]
+app_id = "chrome-kiolopdaeibkbkfmhlmbankmddnbacmo-Default"
+image = "~/.local/share/icons/hicolor/512x512/apps/chrome-kiolopdaeibkbkfmhlmbankmddnbacmo-Default.png"
+rounded_badge = true
+
+[icons.jetski]
+app_id = "chrome-ghakaadlifcjagbjdhafgpdiagdcidda-Default"
+image = "~/.local/share/icons/hicolor/256x256/apps/chrome-ghakaadlifcjagbjdhafgpdiagdcidda-Default.png"
+
+[icons.antigravity]
+app_id = ["antigravity", "Antigravity"]
+image = "/usr/share/icons/hicolor/512x512/apps/antigravity.png"
+strip_bg = true
