@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Omarchy-style floating TUI popup launcher for Alacritty + Sway.
+# Bonsai floating TUI popup launcher for Alacritty + Sway.
 # Usage: launch-tui.sh [--tiled] [--class CLASS] [--title TITLE] <command...>
 
 set -euo pipefail

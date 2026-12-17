@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omarchy-style Sway Display Manager (Rofi UI + CLI + Kanshi profile saver).
+"""Bonsai Sway Display Manager (Rofi UI + CLI + Kanshi profile saver).
 
 Features:
   - Dynamic centered multi-monitor layouts (above, below, left, right, solo)

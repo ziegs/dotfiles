@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live searchable Sway keybinding cheatsheet (Omarchy Super+K equivalent).
+"""Live searchable Sway keybinding cheatsheet (Bonsai Super+/ overlay).
 
 Reads ~/.config/sway/config.d/vars and ~/.config/sway/config.d/bindings so the
 overlay always reflects the active configuration.

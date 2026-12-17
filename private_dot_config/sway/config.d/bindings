@@ -1,4 +1,4 @@
-### Key bindings (Omarchy grammar + Vim hjkl navigation)
+### Key bindings (Bonsai grammar + Vim hjkl navigation)
 # Annotations (`# @desc Category | Description` and `# @group`) feed the live
 # Super+/ keybinding cheatsheet (~/.config/sway/scripts/keybindings.py).
 
@@ -10,11 +10,11 @@ floating_modifier $mod normal
     # @desc Menus | App launcher (Rofi)
     bindsym $mod+space exec $menu
 
-    # @desc Menus | Omarchy control menu
-    bindsym $mod+Mod1+space exec $scripts/omarchy-menu.sh
+    # @desc Menus | Bonsai control menu
+    bindsym $mod+Mod1+space exec $scripts/bonsai-menu.sh
 
     # @desc Menus | System / power menu
-    bindsym $mod+Escape exec $scripts/omarchy-menu.sh system
+    bindsym $mod+Escape exec $scripts/bonsai-menu.sh system
 
     # @desc Menus | Live keybinding cheatsheet
     bindsym $mod+slash exec python3 $scripts/keybindings.py
@@ -174,7 +174,7 @@ floating_modifier $mod normal
     bindsym $mod+Shift+m exec python3 $scripts/displays.py move-workspace --quiet
 
 #
-# Resizing (Omarchy instant resize + fallback resize mode)
+# Resizing (Bonsai instant resize + fallback resize mode)
 #
     # @desc Resize | Shrink window width
     bindsym $mod+minus resize shrink width 40px
@@ -218,7 +218,7 @@ floating_modifier $mod normal
     bindsym $mod+Control+n exec $scripts/launch-tui.sh --class Nmtui --title Network nmtui
 
     # @desc Utilities | Style / Theme menu (Rosé Pine Auto/Dawn/Moon)
-    bindsym $mod+Control+t exec $scripts/omarchy-menu.sh style
+    bindsym $mod+Control+t exec $scripts/bonsai-menu.sh style
 
     # @desc Utilities | Toggle Night Light (wlsunset)
     bindsym $mod+Mod1+n exec $scripts/nightlight.sh toggle
@@ -232,10 +232,10 @@ floating_modifier $mod normal
     bindsym XF86Display exec python3 $scripts/displays.py
 
     # @desc Utilities | Toggles menu (Waybar, Night Light, DND, Autotile, Idle)
-    bindsym $mod+Control+o exec $scripts/omarchy-menu.sh toggle
+    bindsym $mod+Control+o exec $scripts/bonsai-menu.sh toggle
 
     # @desc Utilities | Capture menu
-    bindsym $mod+Control+c exec $scripts/omarchy-menu.sh capture
+    bindsym $mod+Control+c exec $scripts/bonsai-menu.sh capture
 
     # @desc System | Lock screen
     bindsym $mod+Control+l exec $lock
@@ -248,7 +248,7 @@ floating_modifier $mod normal
     bindsym $mod+Shift+c reload
 
 #
-# Notifications (Omarchy makoctl grammar)
+# Notifications (Bonsai makoctl grammar)
 #
     # @desc Notifications | Dismiss latest notification
     bindsym $mod+comma exec makoctl dismiss
@@ -266,7 +266,7 @@ floating_modifier $mod normal
     bindsym $mod+Control+comma exec sh -c 'makoctl mode -t do-not-disturb && pkill -RTMIN+9 waybar'
 
 #
-# Capture (existing tools mapped to Omarchy shortcuts)
+# Capture (Bonsai screenshot, color picker & recording shortcuts)
 #
     # @desc Capture | Screenshot region to clipboard
     bindsym Print exec grimshot --notify copy area

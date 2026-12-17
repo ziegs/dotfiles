@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Omarchy-style clipboard history picker powered by cliphist (text + images) & Rofi 2.0.
+# Bonsai clipboard history picker powered by cliphist (text + images) & Rofi 2.0.
 # Enter: copy selected entry   |   Alt+D: delete selected entry   |   Alt+Shift+D: wipe all
 
 set -u

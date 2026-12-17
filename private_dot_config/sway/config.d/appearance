@@ -1,6 +1,6 @@
 ### Appearance (colors & wallpaper managed by ~/.config/theme/apply-theme.py)
 
-# Cozy Omarchy-style gaps & crisp borders
+# Cozy Bonsai gaps & crisp borders
 # Note: Sway applies `gaps` defaults to new workspaces; `exec_always` in config.d/exec
 # also syncs existing workspaces on reload while still respecting `smart_gaps on`.
 gaps inner 8

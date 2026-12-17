@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Omarchy-style "pop" toggle (Super+O):
+# Bonsai "pop" toggle (Super+O):
 # - Tiled window  -> float, stick across workspaces, resize neatly, and center.
 # - Floating window -> unstick and return to tiling.
 

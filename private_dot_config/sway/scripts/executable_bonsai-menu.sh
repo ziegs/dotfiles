@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Omarchy-style nested control & system menu for Sway + Rofi 2.0 (Wayland).
-# Usage: omarchy-menu.sh [main|style|system|power|toggle|capture|displays|config]
+# Bonsai nested control & system menu for Sway + Rofi 2.0 (Wayland).
+# Usage: bonsai-menu.sh [main|style|system|power|toggle|capture|displays|config]
 
 set -u
 
@@ -255,7 +255,7 @@ show_config_menu() {
 
 show_main_menu() {
     local choice
-    choice="$(rofi_menu "Omarchy" \
+    choice="$(rofi_menu "Bonsai" \
         "󰀻  Apps" \
         "󰌌  Keybindings" \
         "󰏘  Style" \

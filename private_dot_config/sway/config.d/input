@@ -1,7 +1,7 @@
 # Input devices, ergonomics, and laptop lid handling
 # Run `swaymsg -t get_inputs` to inspect connected devices.
 
-# Snappy Omarchy-style keyboard repeat across all keyboards
+# Snappy Bonsai keyboard repeat across all keyboards
 input type:keyboard {
     repeat_delay 220
     repeat_rate 40
