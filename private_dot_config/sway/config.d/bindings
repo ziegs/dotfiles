@@ -155,6 +155,24 @@ floating_modifier $mod normal
     # @desc Workspaces | Previous workspace
     bindsym $mod+Shift+Tab workspace prev
 
+    # @group Workspaces | Super + Alt + h/j/k/l or Arrows | Move workspace to display
+    # @hide-start
+    bindsym $mod+Mod1+$left move workspace to output left
+    bindsym $mod+Mod1+$down move workspace to output down
+    bindsym $mod+Mod1+$up move workspace to output up
+    bindsym $mod+Mod1+$right move workspace to output right
+    bindsym $mod+Mod1+Left move workspace to output left
+    bindsym $mod+Mod1+Down move workspace to output down
+    bindsym $mod+Mod1+Up move workspace to output up
+    bindsym $mod+Mod1+Right move workspace to output right
+    # @hide-end
+
+    # @desc Workspaces | Focus other display
+    bindsym $mod+m exec python3 $scripts/displays.py focus-output --quiet
+
+    # @desc Workspaces | Move workspace to other display
+    bindsym $mod+Shift+m exec python3 $scripts/displays.py move-workspace --quiet
+
 #
 # Resizing (Omarchy instant resize + fallback resize mode)
 #

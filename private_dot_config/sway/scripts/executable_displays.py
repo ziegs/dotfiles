@@ -20,6 +20,8 @@ Usage:
   displays.py scale <output> <factor> [--no-realign] [--quiet]
   displays.py save [profile-name] [--add] [--quiet]
   displays.py switch <profile-name> [--quiet]
+  displays.py move-workspace [--quiet]
+  displays.py focus-output [--quiet]
   displays.py profiles
 """
 
@@ -467,6 +469,37 @@ def apply_output_property(
 
     if message:
         notify_osd(message, quiet=quiet)
+
+
+def next_active_output(outputs: list[dict]) -> dict | None:
+    active = [o for o in outputs if o.get("active")]
+    if len(active) < 2:
+        return None
+    active.sort(
+        key=lambda o: (
+            (o.get("rect") or {}).get("y", 0),
+            (o.get("rect") or {}).get("x", 0),
+            o.get("name", ""),
+        )
+    )
+    cur_idx = next((i for i, o in enumerate(active) if o.get("focused")), 0)
+    return active[(cur_idx + 1) % len(active)]
+
+
+def move_workspace_to_next_output(*, quiet: bool = False) -> None:
+    target = next_active_output(sway_outputs())
+    if target is None:
+        return
+    sway_cmd(f"move workspace to output {target['name']}")
+    notify_osd(f"Moved workspace to {target['name']} ({short_display_name(target)})", quiet=quiet)
+
+
+def focus_next_output(*, quiet: bool = False) -> None:
+    target = next_active_output(sway_outputs())
+    if target is None:
+        return
+    sway_cmd(f"focus output {target['name']}")
+    notify_osd(f"Focused {target['name']} ({short_display_name(target)})", quiet=quiet)
 
 
 # ---------------------------------------------------------------------------
@@ -1092,8 +1125,7 @@ def show_main_menu() -> None:
     elif "Scale, Resolution" in choice:
         show_scale_resolution_picker()
     elif "Move Workspace" in choice:
-        sway_cmd("move workspace to output next")
-        notify_osd("Moved workspace to next display")
+        move_workspace_to_next_output()
     elif "Save Current Setup" in choice:
         show_save_profile_menu()
     elif "Switch Kanshi Profile" in choice:
@@ -1211,6 +1243,10 @@ def main(argv: list[str]) -> int:
                 return 1
             refresh_waybar()
             notify_osd(f"Switched profile: {rest[0]}", quiet=quiet)
+        elif cmd == "move-workspace":
+            move_workspace_to_next_output(quiet=quiet)
+        elif cmd == "focus-output":
+            focus_next_output(quiet=quiet)
         elif cmd == "profiles":
             print_profiles()
         else:
