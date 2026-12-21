@@ -27,7 +27,7 @@ Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'farmergreg/vim-lastplace'
 Plug 'scrooloose/nerdtree', { 'on': ['NERDTreeToggle', 'NERDTreeFind'] }
-Plug 'lifepillar/vim-solarized8'
+Plug 'rose-pine/vim'
 Plug 'ervandew/supertab'
 Plug 'christoomey/vim-tmux-navigator'
 Plug 'edkolev/tmuxline.vim'
@@ -62,8 +62,28 @@ silent! source ~/.vimrc-pre
 syntax on
 
 set termguicolors
-set bg=dark
-colorscheme solarized8
+let g:airline_theme = 'base16'
+
+function! s:ApplyRosePineTheme() abort
+  if filereadable(expand('~/.vim/theme.vim'))
+    source ~/.vim/theme.vim
+  else
+    set background=dark
+    silent! colorscheme rosepine_moon
+  endif
+  if exists(':AirlineTheme')
+    silent! AirlineTheme base16
+  endif
+endfunction
+
+call s:ApplyRosePineTheme()
+
+if exists('##SigUSR1')
+  augroup RosePineThemeSync
+    autocmd!
+    autocmd SigUSR1 * call s:ApplyRosePineTheme()
+  augroup END
+endif
 
 set backup
 set backupdir=~/.vim/backup//
@@ -121,6 +141,7 @@ set listchars=tab:▸\·,eol:¬,trail:\·,extends:»,precedes:«
 
 " Auto-highlight trailing whitespace (unless currently editing the line).
 highlight ExtraWhitespace term=reverse cterm=reverse ctermfg=1 guifg=White guibg=Red
+autocmd ColorScheme * highlight ExtraWhitespace term=reverse cterm=reverse ctermfg=1 guifg=White guibg=Red
 match ExtraWhitespace /\s\+$/
 autocmd BufWinEnter * match ExtraWhitespace /\s\+$/
 autocmd InsertEnter * match ExtraWhitespace /\s\+\%#\@<!$/
