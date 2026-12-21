@@ -25,7 +25,7 @@ floating_modifier $mod normal
 #
 # Applications (Super + Shift + key)
 #
-    # @desc Apps | Terminal (Alacritty)
+    # @desc Apps | Terminal (Foot)
     bindsym $mod+Return exec $term
 
     # @desc Apps | Browser (Chrome)

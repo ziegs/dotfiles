@@ -9,7 +9,7 @@ configuration {
     sort: true;
     sorting-method: "fzf";
     case-sensitive: false;
-    terminal: "alacritty";
+    terminal: "foot";
     kb-cancel: "Escape,Super+space,Control+g,Control+bracketleft";
 }
 

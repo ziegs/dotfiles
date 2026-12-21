@@ -10,7 +10,7 @@ set $up k
 set $right l
 
 # Core applications
-set $term alacritty
+set $term foot
 set $browser google-chrome
 set $files nautilus
 

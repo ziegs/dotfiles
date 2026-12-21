@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bonsai floating TUI popup launcher for Alacritty + Sway.
+# Bonsai floating TUI popup launcher for Foot + Sway.
 # Usage: launch-tui.sh [--tiled] [--class CLASS] [--title TITLE] <command...>
 
 set -euo pipefail
@@ -10,7 +10,7 @@ title=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --tiled)
-            app_class="Alacritty"
+            app_class="foot"
             shift
             ;;
         --class)
@@ -40,4 +40,4 @@ if [[ -z "$title" ]]; then
     title="$(basename "$1")"
 fi
 
-exec alacritty --class "$app_class" --title "$title" -e "$@"
+exec foot --app-id="$app_class" --title="$title" -- "$@"
